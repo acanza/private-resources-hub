@@ -91,10 +91,11 @@ resource "aws_apigatewayv2_api" "backend" {
   protocol_type = "HTTP"
 
   cors_configuration {
-    allow_origins = jsondecode(var.cors_allowed_origins)
-    allow_methods = ["GET", "POST", "OPTIONS"]
-    allow_headers = ["Authorization", "Content-Type"]
-    max_age       = 300
+    allow_origins     = jsondecode(var.cors_allowed_origins)
+    allow_methods     = ["GET", "POST", "OPTIONS"]
+    allow_headers     = ["Authorization", "Content-Type"]
+    allow_credentials = true
+    max_age           = 300
   }
 
   tags = merge(var.tags, {
