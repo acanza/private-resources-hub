@@ -152,11 +152,12 @@ module "backend_api" {
 module "github_actions_iam" {
   source = "../../modules/github_actions_iam"
 
-  project_name             = var.project_name
-  environment              = var.environment
-  github_repository_owner  = "acanza"
-  github_repository_name   = "private-resources-hub-frontend"
-  github_repository_branch = "main"
+  project_name            = var.project_name
+  environment             = var.environment
+  github_repository_owner = "acanza"
+  github_repository_name  = "private-resources-hub-frontend"
+  # Leave empty because sometimes the GitHub Actions workflow fails to assume the role when the branch is specified.
+  github_repository_branch = ""
 
   frontend_bucket_arn      = module.frontend_delivery.frontend_bucket_arn
   frontend_distribution_id = module.frontend_delivery.frontend_distribution_id
